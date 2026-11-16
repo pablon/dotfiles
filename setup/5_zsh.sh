@@ -27,6 +27,7 @@ if [ "awk -F: \"/$(whoami)/ {print \$NF}\" /etc/passwd" != "$(command -v zsh)" ]
 fi
 
 [ -d "${HOME}/.zsh" ] || mkdir -p "${HOME}/.zsh"
+[ -d "${HOME}/.local/share/zsh" ] && mkdir -p "${HOME}/.local/share/zsh"
 
 # Plugins with version pinning use format: "owner/repo:tag"
 for plugin in "${ZSH_PLUGINS[@]}"; do
