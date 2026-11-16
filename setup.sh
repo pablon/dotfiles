@@ -210,6 +210,15 @@ migrate_zshrc_custom() {
   # Case 3: regular file (user-owned) — leave it alone, nothing to do
 }
 
+# Migrate .aliases → .aliases_custom
+# Should run once on first install attempt.
+migrate_aliases() {
+  if [ -f "${HOME}/.aliases" ] && [ ! -f "${HOME}/.aliases_custom" ]; then
+    mv -f "${HOME}/.aliases" "${HOME}/.aliases_custom" &&
+      _success "Migrated ~/.aliases to ~/.aliases_custom"
+  fi
+}
+
 # --- REQUIRED DEPENDENCIES ---
 
 check_dependencies() {
@@ -251,6 +260,7 @@ stow_link() {
 run_install() {
   check_dependencies
   migrate_zshrc_custom
+  migrate_aliases
 
   # Run all setup scripts
   if [ -d "${SETUP_DIR}" ]; then
