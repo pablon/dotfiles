@@ -1,4 +1,5 @@
 # common
+background                       = 06080f
 background-blur                  = 20
 background-opacity               = 0.95
 copy-on-select                   = true
@@ -20,3 +21,7 @@ keybind                          = super+-=decrease_font_size:2
 keybind                          = super+bracket_right=increase_font_size:1
 keybind                          = super+l=clear_screen
 keybind                          = super+w=close_tab:this
+# macOS Alt key fix
+macos-option-as-alt              = right
+keybind                          = alt+left=unbind
+keybind                          = alt+right=unbind
