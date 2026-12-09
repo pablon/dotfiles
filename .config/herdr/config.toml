@@ -10,8 +10,8 @@ auto_switch = false
 surface_dim = "#3b4261"
 overlay0 = "#565f89"
 accent = "#a6e3a1"
-sidebar_bg = "#1a1b26"
-active_row_bg = "#323951"
+sidebar_bg = "#06080f"
+active_row_bg = "#222941"
 selection_bg = "#33467c"
 
 [ui]
