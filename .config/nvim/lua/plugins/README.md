@@ -5,7 +5,7 @@ Neovim plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 | File / Plugin                                                                                                | What it does                                                                                   |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | [bullets.vim](https://github.com/bullets-vim/bullets.vim) (`bullets.lua`)                                    | Auto-creates bullet points on new lines in markdown and plain text — respects indentation      |
-| [copilot.lua](https://github.com/zbirenbaum/copilot.lua) (`copilot.lua`)                                     | Pure Lua GitHub Copilot — auto-trigger suggestions, no telemetry, no Electron                  |
+| [copilot.lua](https://github.com/zbirenbaum/copilot.lua) (`copilot.lua`)                                     | GitHub Copilot via Blink completion and ghost-text preview; YAML enabled, telemetry off       |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) (`gitsigns.lua`)                                 | Git decorations in the sign column — inline blame, hunk staging, navigation, and diff previews |
 | [goto-preview](https://github.com/rmagatti/goto-preview) (`goto-preview.lua`)                                | Floating popup for LSP definitions, declarations, implementations, and type definitions        |
 | [vim-helm](https://github.com/towolf/vim-helm) / [helm_ls](https://github.com/mrjosh/helm-ls) (`helm.lua`)   | Helm syntax highlighting + `helm_ls` LSP with yamlls auto-disabled on Helm files               |
@@ -33,3 +33,32 @@ Neovim plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 > Each file in this directory is a plugin spec. The name in parentheses is the spec filename —
 > some differ from the plugin name (e.g. `helm.lua` bundles `vim-helm` + `helm_ls`).<br/>
 > `disabled.lua` is not a plugin — it toggles `enabled`/`disabled` for individual specs.
+
+## Compatibility contracts
+
+OpenCode and Pi intentionally share `<leader>a…` keys: `disabled.lua` enables only one
+at a time (currently Pi). Keep that exclusive activation when switching assistants.
+
+### Copilot completion
+
+The declared LazyVim/Blink integration uses `ai_cmp = true`, disabling Copilot's native
+suggestion UI. Blink provides the completion menu and ghost-text preview. YAML is
+explicitly enabled in `copilot.lua`; Markdown and help support are inherited from LazyVim.
+
+| Key | Blink action |
+| --- | --- |
+| `<Up>` / `<Down>` | Navigate suggestions |
+| `<Enter>` | Accept the selected suggestion |
+| `<C-y>` | Select and accept a suggestion |
+| `<C-Space>` | Show the completion menu |
+
+`<Tab>` is not a general Blink Copilot acceptance key. The native Copilot `<Tab>` / `<C-]>`
+comments in `copilot.lua` do not describe this active completion path.
+
+`suggestion.max_lines = 3` only limits the native Copilot UI, not Blink. It truncates
+the displayed and accepted suggestion text; it does not reduce the request cost.
+
+Blink's current `auto_insert = true` can insert preview text into the buffer while
+navigating, including newlines in multiline suggestions. This is expected capability,
+not a confirmed cause of intermittent `<Down>`/newline behavior. Diagnosis remains
+unresolved pending live mapping output; inspect it read-only with `:verbose imap <Down>`.

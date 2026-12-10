@@ -10,14 +10,11 @@ return {
   "zbirenbaum/copilot.lua",
   event = "InsertEnter",
   opts = {
+    filetypes = { yaml = true },
     suggestion = {
       auto_trigger = true,
+      max_lines = 3,
       hide_during_completion = true,
-    },
-    filetypes = {
-      help = true,
-      markdown = true,
-      yaml = true,
     },
     server_opts_overrides = {
       settings = {
