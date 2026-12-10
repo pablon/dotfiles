@@ -11,7 +11,7 @@
 
 return {
   "ziontee113/icon-picker.nvim",
-  dependencies = { "stevearc/dressing.nvim" },
+  dependencies = { "folke/snacks.nvim" },
   cmd = { "IconPickerNormal", "IconPickerInsert", "IconPickerYank" },
   keys = {
     { "<leader>ia", "<cmd>IconPickerNormal alt_font<cr>", desc = "Icon Picker alt_font" },

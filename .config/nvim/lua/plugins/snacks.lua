@@ -41,7 +41,7 @@ return {
     explorer = {},
     picker = {
       enabled = true,
-      ui_select = false,
+      ui_select = true,
       sources = {
         files = {
           hidden = true,

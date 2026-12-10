@@ -48,6 +48,10 @@ at a time (currently Pi). Keep that exclusive activation when switching assistan
 - **Gitsigns:** `<leader>ghu` is **Stage/Unstage Hunk at Cursor**, not undo-last-stage.
   It uses `stage_hunk`: stage the unstaged hunk at the cursor, otherwise unstage the
   staged hunk there. Existing stage/reset mappings and staged signs remain enabled.
+- **Selectors:** Icon Picker uses Snacks-backed `vim.ui.select`, preserving the original
+  item/index on selection and cancellation callbacks. There is no direct Dressing
+  dependency; Telescope/Plenary remain for Text Case and user Telescope mappings.
+
 OpenCode mappings send contextual text, not prompt-name literals:
 
 | Key | Prompt |
