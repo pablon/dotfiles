@@ -45,6 +45,9 @@ at a time (currently Pi). Keep that exclusive activation when switching assistan
 - **OpenCode V2:** terminal toggle/start runs `opencode` in the right-hand pane without
   stealing focus. Execution-start events reveal the existing terminal. The removed
   `select.server` option is not part of the current selector contract.
+- **Gitsigns:** `<leader>ghu` is **Stage/Unstage Hunk at Cursor**, not undo-last-stage.
+  It uses `stage_hunk`: stage the unstaged hunk at the cursor, otherwise unstage the
+  staged hunk there. Existing stage/reset mappings and staged signs remain enabled.
 OpenCode mappings send contextual text, not prompt-name literals:
 
 | Key | Prompt |
