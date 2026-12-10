@@ -92,3 +92,20 @@ unresolved pending live mapping output; inspect it read-only with `:verbose imap
   prebuilt installer. Failures raise errors without echoing process output; fallback
   builds restore the working directory and its scope. Builds still require network access.
 - Render Markdown keeps setext heading underlines visible.
+- No lockfile refresh is needed for fixes already represented by the lock. The isolated
+  regression fixture does not verify live AI CLIs, downloads, browsers, or private vaults.
+
+These optional developer fixtures are local and Git-ignored; they are not included in
+this repository or required to use Neovim, and do not guarantee runtime compatibility.
+If the files are available locally, run them from the repository root (no plugin startup
+or processes):
+
+| Review slice | Command | Checks |
+| --- | --- | --- |
+| AI: OpenCode, Pi, Copilot | `nvim --clean -n -i NONE -l .config/nvim/tests/ai_compat.lua` | 12 |
+| Notes/UI/prevention | `nvim --clean -n -i NONE -l .config/nvim/tests/notes_ui_compat.lua` | 19 |
+| Both slices | `nvim --clean -n -i NONE -l .config/nvim/tests/plugin_compat.lua` | 31 |
+
+The notes/UI slice requires the installed public Snacks selector source; missing source
+fails the check rather than skipping it. Both slices share only the tiny synthetic fixture
+helpers in `compat_fixture.lua`.

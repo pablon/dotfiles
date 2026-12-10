@@ -24,5 +24,6 @@
 **/spell
 **/state.yml
 .atl/
+.config/nvim/tests/
 .opencode/
 AGENTS.md
