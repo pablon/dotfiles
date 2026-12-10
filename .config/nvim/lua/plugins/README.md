@@ -88,3 +88,6 @@ unresolved pending live mapping output; inspect it read-only with `:verbose imap
 - Obsidian business-day substitutions use `obsidian.date`; image basenames use
   `obsidian.uri.encode`. Snacks passes the source note to attachment resolution and
   falls back to its normal resolver when the API/workspace is unavailable or throws.
+- Markdown Preview builds use npx only when executable, otherwise the synchronous
+  prebuilt installer. Failures raise errors without echoing process output; fallback
+  builds restore the working directory and its scope. Builds still require network access.
