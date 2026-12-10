@@ -18,7 +18,7 @@
 -- <leader>apt - OpenCode test prompt
 -- <leader>apo - OpenCode optimize prompt
 
-local opencode_cmd = "opencode --port"
+local opencode_cmd = "opencode"
 
 local function opencode_terminal_opts()
   return {
@@ -65,10 +65,6 @@ return {
     cfg.opts.server.start = function()
       require("snacks.terminal").open(opencode_cmd, opencode_terminal_opts())
     end
-
-    cfg.opts.select.server = vim.tbl_deep_extend("force", cfg.opts.select.server or {}, {
-      ["server.start"] = "Start configured server",
-    })
 
     -- Show terminal when OpenCode starts executing.
     -- Uses the documented session.execution.started event from opencode.nvim
@@ -133,11 +129,11 @@ return {
       mode = { "n", "x" },
       desc = "OpenCode prompt",
     },
-    -- Built-in prompts
+    -- Contextual templates from select.prompts (diagnose uses diagnostics).
     {
       "<leader>ape",
       function()
-        require("opencode").prompt("explain")
+        require("opencode").prompt("Explain @this and its context")
       end,
       mode = { "n", "x" },
       desc = "OpenCode explain",
@@ -145,7 +141,7 @@ return {
     {
       "<leader>apf",
       function()
-        require("opencode").prompt("fix")
+        require("opencode").prompt("Fix @diagnostics")
       end,
       mode = { "n", "x" },
       desc = "OpenCode fix",
@@ -153,7 +149,7 @@ return {
     {
       "<leader>apd",
       function()
-        require("opencode").prompt("diagnose")
+        require("opencode").prompt("Explain @diagnostics")
       end,
       mode = { "n", "x" },
       desc = "OpenCode diagnose",
@@ -161,7 +157,7 @@ return {
     {
       "<leader>apr",
       function()
-        require("opencode").prompt("review")
+        require("opencode").prompt("Review @this for correctness and readability")
       end,
       mode = { "n", "x" },
       desc = "OpenCode review",
@@ -169,7 +165,7 @@ return {
     {
       "<leader>apt",
       function()
-        require("opencode").prompt("test")
+        require("opencode").prompt("Add tests for @this")
       end,
       mode = { "n", "x" },
       desc = "OpenCode test",
@@ -177,7 +173,7 @@ return {
     {
       "<leader>apo",
       function()
-        require("opencode").prompt("optimize")
+        require("opencode").prompt("Optimize @this for performance and readability")
       end,
       mode = { "n", "x" },
       desc = "OpenCode optimize",

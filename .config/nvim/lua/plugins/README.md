@@ -42,6 +42,20 @@ at a time (currently Pi). Keep that exclusive activation when switching assistan
 - **Pi ranges:** visual `<leader>aa` and `<leader>as` use `:Pi` and `:PiSendSelection`
   with the selected Ex range and visual marks. Normal-mode mappings remain range-free;
   normal `PiSendSelection` uses the previous visual selection's marks.
+- **OpenCode V2:** terminal toggle/start runs `opencode` in the right-hand pane without
+  stealing focus. Execution-start events reveal the existing terminal. The removed
+  `select.server` option is not part of the current selector contract.
+OpenCode mappings send contextual text, not prompt-name literals:
+
+| Key | Prompt |
+| --- | --- |
+| `<leader>ape` | `Explain @this and its context` |
+| `<leader>apf` | `Fix @diagnostics` |
+| `<leader>apd` | `Explain @diagnostics` |
+| `<leader>apr` | `Review @this for correctness and readability` |
+| `<leader>apt` | `Add tests for @this` |
+| `<leader>apo` | `Optimize @this for performance and readability` |
+
 ### Copilot completion
 
 The declared LazyVim/Blink integration uses `ai_cmp = true`, disabling Copilot's native
