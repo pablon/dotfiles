@@ -91,3 +91,4 @@ unresolved pending live mapping output; inspect it read-only with `:verbose imap
 - Markdown Preview builds use npx only when executable, otherwise the synchronous
   prebuilt installer. Failures raise errors without echoing process output; fallback
   builds restore the working directory and its scope. Builds still require network access.
+- Render Markdown keeps setext heading underlines visible.

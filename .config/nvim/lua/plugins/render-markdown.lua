@@ -18,6 +18,7 @@ return {
       enabled = true,
       -- preset = "obsidian",
       sign = true,
+      show_underline = true,
       position = "overlay",
       -- icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " }, -- rounded
       icons = { "󰎤 ", "󰎧 ", "󰎪 ", "󰎭 ", "󰎱 ", "󰎳 " }, -- squared
