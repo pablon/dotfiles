@@ -89,12 +89,12 @@ return {
       time_format = "HH:mm",
       substitutions = {
         yesterday = function(_ctx, _suffix)
-          local util = require("obsidian.util")
-          return os.date("%Y-%m-%d", util.working_day_before(os.time()))
+          local date = require("obsidian.date")
+          return os.date("%Y-%m-%d", date.working_day_before(os.time()))
         end,
         tomorrow = function(_ctx, _suffix)
-          local util = require("obsidian.util")
-          return os.date("%Y-%m-%d", util.working_day_after(os.time()))
+          local date = require("obsidian.date")
+          return os.date("%Y-%m-%d", date.working_day_after(os.time()))
         end,
       },
     },
@@ -113,7 +113,7 @@ return {
     attachments = {
       img_text_func = function(path)
         local name = vim.fs.basename(tostring(path))
-        local encoded_name = require("obsidian.util").urlencode(name)
+        local encoded_name = require("obsidian.uri").encode(name)
         return string.format("![%s](%s)", name, encoded_name)
       end,
     },

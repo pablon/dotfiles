@@ -19,10 +19,14 @@
 **/herdr/plugins.json
 **/herdr/plugins/*
 **/lazy-lock.json
+**/odd/
 **/release-notes.*
 **/session*.json
 **/spell
 **/state.yml
 .atl/
+.config/nvim/tests/
+.engram/
 .opencode/
+.pi/
 AGENTS.md

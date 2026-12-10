@@ -22,6 +22,7 @@ return {
     dashboard = {
       enabled = true,
       preset = {
+        -- from https://github.com/MaximilianLloyd/ascii.nvim/blob/master/lua/ascii/text/neovim.lua
         header = [[
                                                                      
        ████ ██████           █████      ██                     
@@ -40,7 +41,7 @@ return {
     explorer = {},
     picker = {
       enabled = true,
-      ui_select = false,
+      ui_select = true,
       sources = {
         files = {
           hidden = true,
@@ -80,12 +81,16 @@ return {
     image = {
       img_dirs = { "img", "images", "assets", "static", "public", "media", "attachments", ".media", "_media" },
       resolve = function(file, src)
-        local ok, api = pcall(require, "obsidian.api")
-        if not ok then
-          return nil
-        end
-        if api.path_is_note(file) then
-          return api.resolve_attachment_path(src)
+        local ok, path = pcall(function()
+          local api = require("obsidian.api")
+          local workspace = api.find_workspace(file)
+          if workspace and api.path_is_note(file, workspace) then
+            return api.resolve_attachment_path(src, file)
+          end
+        end)
+        -- Let Snacks use its normal resolver outside a vault or on API errors.
+        if ok then
+          return path
         end
       end,
     },

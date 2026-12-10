@@ -22,8 +22,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.14.3"
-          cache: "pip"
+          python-version: "3.13"
 
       - name: Cache pre-commit hooks
         uses: actions/cache@v4
@@ -54,7 +53,8 @@ jobs:
           # Dry-run stow to detect conflicts
           stow -nv . 2>&1 | tee stow-output.txt
           # Check for warnings (conflicts would show as WARNING)
-          if grep -q "WARNING" stow-output.txt; then
+          # Filter out simulation-mode message (false positive from -n flag)
+          if grep -v "WARNING: in simulation mode" stow-output.txt | grep -q "WARNING"; then
             echo "::error::Stow detected conflicts. Check the output above."
             exit 1
           fi
