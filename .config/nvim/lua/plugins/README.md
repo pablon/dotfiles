@@ -39,6 +39,9 @@ Neovim plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 OpenCode and Pi intentionally share `<leader>a…` keys: `disabled.lua` enables only one
 at a time (currently Pi). Keep that exclusive activation when switching assistants.
 
+- **Pi ranges:** visual `<leader>aa` and `<leader>as` use `:Pi` and `:PiSendSelection`
+  with the selected Ex range and visual marks. Normal-mode mappings remain range-free;
+  normal `PiSendSelection` uses the previous visual selection's marks.
 ### Copilot completion
 
 The declared LazyVim/Blink integration uses `ai_cmp = true`, disabling Copilot's native
