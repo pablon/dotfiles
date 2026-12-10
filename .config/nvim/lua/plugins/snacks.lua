@@ -22,6 +22,7 @@ return {
     dashboard = {
       enabled = true,
       preset = {
+        -- from https://github.com/MaximilianLloyd/ascii.nvim/blob/master/lua/ascii/text/neovim.lua
         header = [[
                                                                      
        ████ ██████           █████      ██                     
