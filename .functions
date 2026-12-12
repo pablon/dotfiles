@@ -171,12 +171,12 @@ bkp() {
   for i in "${@}" ; do
     BKP="${i}.$(date +%Y%m%d.%H%M%S)"
     if [ -d ${i} ] ; then
-      cp -rpf "${i}" "${BKP}"
-      _success "Copied [dir]  '${i}' ==> '${BKP}'"
+      rsync -ari --exclude='node_modules' --exclude='package*.json' --exclude='.codegraph' "${i}/" "${BKP}" &>/dev/null &&
+      _success "Backed up [dir]  ${i} ==> ${BKP}"
     elif [ -f ${i} ] ; then
       cp -pf "${i}" "${BKP}"
       chmod 600 ${BKP}
-      _success "Copied [file] '${i}' ==> '${BKP}'"
+      _success "Backed up [file] ${i} ==> ${BKP}"
     else
       _error "-- skipping [${i}] - not a file or folder"
     fi
