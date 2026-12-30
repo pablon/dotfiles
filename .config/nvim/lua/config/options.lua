@@ -28,6 +28,8 @@ opt.foldenable = true
 opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.require'lazyvim.util'.treesitter.foldexpr()"
 
+g.lazyvim_lua_lsp = "emmylua_ls"
+
 -- browser
 -- g.mkdp_browser = "safari"
 -- g.mkdp_browser = "google-chrome"
