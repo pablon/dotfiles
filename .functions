@@ -663,7 +663,7 @@ get-tls-certs() {
         CERT_STATUS_MSG="${MAGENTA} Certificado invalid or not found${NC}"
         ;;
     esac
-    echo -e "==> ${ICON} ${COLOUR}Certificate: ns=${BLUE}${CERT_NAMESPACE}${COLOUR} secret=${PURPLE}${CERT_NAME}${NC}"
+    echo -e "==> ${ICON} ${COLOUR}Certificate: ns=${BLUE}${CERT_NAMESPACE}${NC} secret=${PURPLE}${CERT_NAME}${NC}"
     echo -e "CN=${CYAN}${CERT_SUBJECT#subject=CN=}${NC}\n${CERT_ISSUER}\n${CERT_DATES}\n${CERT_STATUS_MSG}${NC}" | sed 's|^|\t|'
     divider
     unset CERT_DATES
